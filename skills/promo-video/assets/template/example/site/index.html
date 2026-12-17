@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example app</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0e1116; color: #f2f4f8; display: grid; place-items: center; min-height: 100vh; }
+    main { width: 640px; padding: 40px; border: 1px solid #2a3140; border-radius: 16px; background: #151a22; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #9aa4b5; }
+    input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #2a3140; background: #0e1116; color: inherit; font-size: 16px; }
+    button { margin-top: 14px; padding: 12px 20px; border: 0; border-radius: 10px; background: #22c55e; color: #04210f; font-weight: 600; font-size: 16px; cursor: pointer; }
+    #done { margin-top: 18px; color: #22c55e; display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Example app</h1>
+    <p>A tiny page used to test the video pipeline end to end.</p>
+    <input id="name" placeholder="Your name" autocomplete="off">
+    <button id="go">Say hello</button>
+    <div id="done"></div>
+  </main>
+  <script>
+    document.getElementById('go').addEventListener('click', () => {
+      const d = document.getElementById('done');
+      d.textContent = 'Hello, ' + (document.getElementById('name').value || 'friend') + '!';
+      d.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

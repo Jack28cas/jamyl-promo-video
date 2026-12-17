@@ -1,0 +1,41 @@
+{
+  "title": "Promo",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "fadeSeconds": 0.35,
+  "outroSeconds": 1.2,
+  "window": {
+    "enabled": true,
+    "scale": 0.885,
+    "barHeight": 40,
+    "background": "radial-gradient(ellipse at 30% 20%, #fbfbfc 0%, #f0f1f3 45%, #e3e5e9 100%)"
+  },
+  "browser": {
+    "baseUrl": "http://localhost:3000",
+    "viewport": { "width": 1280, "height": 720 },
+    "deviceScaleFactor": 1.5,
+    "locale": "en-GB",
+    "timezoneId": "Europe/London"
+  },
+  "voice": {
+    "model": "elevenlabs/turbo-v2.5",
+    "name": "Blondie",
+    "speed": 1.08,
+    "stability": 0.55,
+    "similarityBoost": 0.8,
+    "style": 0.15,
+    "language": "en"
+  },
+  "music": {
+    "model": "google/lyria-2",
+    "count": 1,
+    "use": 0,
+    "prompt": "Elegant modern brand-film underscore: warm soft piano, airy synth pads and a gentle steady pulse, confident and uplifting, about 92 BPM, instrumental, smooth and steady with no big drops.",
+    "negative": "vocals, singing, voice, choir, loud drums, aggressive bass, distortion, abrupt changes"
+  },
+  "audio": {
+    "voiceLevel": 0.17,
+    "openLevel": 0.45
+  }
+}

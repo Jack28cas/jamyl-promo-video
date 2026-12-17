@@ -1,0 +1,27 @@
+{
+  "name": "promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promo video of a real web product: real screen recordings, AI narration and music, Remotion montage.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voices": "node tools/voices.mjs",
+    "voice": "node tools/voice.mjs",
+    "music": "node tools/music.mjs",
+    "prep": "node tools/prep.mjs",
+    "timeline": "node tools/timeline-info.mjs",
+    "still": "node tools/stills.mjs",
+    "render": "node tools/render.mjs",
+    "verify": "node tools/verify.mjs",
+    "example": "node example/run-example.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "playwright": "^1.64.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  }
+}
