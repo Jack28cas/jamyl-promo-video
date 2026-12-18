@@ -6,9 +6,10 @@ The montage is code. The files that matter:
 |---|---|
 | `promo.config.json` | Size, fps, window, voice, music and audio settings. |
 | `narration.json` | The script, one scene per feature. |
-| `src/story.ts` | **The only file you edit for the story**: which parts of which recordings play in each scene. |
+| `src/story.ts` | **The only file you edit for the story**: which parts of which recordings play in each scene, plus optional camera, spotlight, clicks and titles. |
 | `src/timeline.ts` | Turns the story into frames. Scene length = the longer of the picture and `delay + voice + tail`. |
 | `src/MacWindow.tsx` | The Mac-style window and silver background. |
+| `src/Title.tsx` | The short title between scenes. |
 | `src/Promo.tsx` | Scenes, voice and music with ducking and looping. |
 
 ## `src/story.ts`
@@ -37,9 +38,9 @@ The montage is code. The files that matter:
 - Without music files the video simply has no music.
 
 ## Iterating fast
-- `npm run studio` opens Remotion Studio for scrubbing. In a headless agent session use `npm run still -- 30 400 1200` instead, which writes `out/stills/frame-XXXXX.png`.
+- `npm run studio` opens Remotion Studio for scrubbing. In a headless agent session use `npm run stills -- 3 6.5 12` (times in seconds) instead, which writes `out/stills/still-<seconds>.png` from a single bundle.
 - After any new recording, voice or music: `npm run prep`.
 - Check the whole video by stills at the start of each scene (`startFrame` is printed by `npm run timeline`) and in the middle of the fades.
 
-## Optional additions (only when asked)
-Subtitles (short, bottom center, no more than two lines, keyed to the voice), an intro or end card with the logo, a lower-third with a feature name. Put them in `src/Promo.tsx` as extra layers above the window. Keep text out of the recordings themselves.
+## Camera, spotlight, titles, captions, sound effects
+See `motion.md`. They are optional and off unless the story asks for them. An intro or end card with the logo, or a lower-third with a feature name, are not in the template: add them in `src/Promo.tsx` as extra layers above the window only when the user asks, and keep text out of the recordings themselves.

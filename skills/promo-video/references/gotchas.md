@@ -30,3 +30,12 @@
 - Some image-to-video models (for example Seedance on Replicate) refuse input images that contain a photorealistic face, with an error naming privacy information or "may contain real person". This applies to generated faces too. Use text-to-video, or images without visible faces (hands, backs, rooms, the interface). Do not try to trick the filter.
 - AI video is for atmosphere. Keep the product itself in real recordings. Add any text in Remotion, never inside generated video.
 - Start at the lowest resolution and a 5 second clip, and only repeat at higher quality when the motion is right. Turn off generated audio if you add your own voice.
+
+## Motion
+- Captions placed inside the window land on top of the interface as soon as the camera zooms in, and the text mixes with the UI. Keep them on the strip under the window.
+- Two captions fading at the same time overlap and look garbled. The template fades each phrase out exactly when the next one fades in; keep that if you change the timing.
+- Boxes or colored outlines around UI elements and lines under titles were tried and rejected by the reviewers: they look generated. Do not add them back.
+- When the picture runs behind the voice (the screen still shows the form being filled while the narrator says the next step), raise the ate of the waiting and typing pieces. Check with stills at the time of each phrase.
+- The Remotion Node API (used by 
+pm run stills) downloads its own headless Chrome the first time unless CHROME_PATH is set. It is a one-time download of about 130 MB.
+- Recording pages that sit still produce few frames, which is fine. Do not set camera keys at times where the recording shows a loading spinner: wait for the content.

@@ -41,8 +41,18 @@ for (const file of (fs.existsSync(audioDir) ? fs.readdirSync(audioDir) : []).fil
 }
 fs.writeFileSync(path.join(data, 'music.json'), JSON.stringify(music, null, 2));
 fs.writeFileSync(path.join(data, 'config.json'), JSON.stringify(CONFIG, null, 2));
+// sound effects (optional): audio/sfx/click.wav and audio/sfx/whoosh.wav, made by `npm run sfx` or provided by you
+const sfx = { click: false, whoosh: false };
+for (const name of Object.keys(sfx)) {
+  const src = path.join(ROOT, 'audio', 'sfx', name + '.wav');
+  if (fs.existsSync(src)) { fs.mkdirSync(path.join(pub, 'sfx'), { recursive: true }); fs.copyFileSync(src, path.join(pub, 'sfx', name + '.wav')); sfx[name] = true; }
+}
+fs.writeFileSync(path.join(data, 'sfx.json'), JSON.stringify(sfx));
+// captions.json is written by `npm run captions`; make sure the file exists
+if (!fs.existsSync(path.join(data, 'captions.json'))) fs.writeFileSync(path.join(data, 'captions.json'), '{}');
 
 console.log('voice used:', voiceName);
 console.log('voice:', Object.entries(voice).map(([k, v]) => `${k} ${v.seconds}s`).join(', '));
 console.log('clips:', Object.entries(clips).map(([k, v]) => `${k} ${v.seconds}s`).join(', ') || '(none)');
+console.log('sfx:', Object.entries(sfx).filter(([, v]) => v).map(([k]) => k).join(', ') || '(none)');
 console.log('music:', music.map((m) => `${m.file} ${m.seconds}s`).join(', ') || '(none, the video will have no music)');

@@ -1,5 +1,5 @@
 {
-  "title": "Promo",
+  "name": "Promo",
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -10,6 +10,23 @@
     "scale": 0.885,
     "barHeight": 40,
     "background": "radial-gradient(ellipse at 30% 20%, #fbfbfc 0%, #f0f1f3 45%, #e3e5e9 100%)"
+  },
+  "camera": {
+    "moveSeconds": 1.1
+  },
+  "captions": {
+    "enabled": false,
+    "fontSize": 26,
+    "color": "#3a3f47"
+  },
+  "titleCard": {
+    "holdSeconds": 1.8,
+    "accentColor": ""
+  },
+  "sfx": {
+    "enabled": true,
+    "clickVolume": 0.45,
+    "whooshVolume": 0.5
   },
   "browser": {
     "baseUrl": "http://localhost:3000",

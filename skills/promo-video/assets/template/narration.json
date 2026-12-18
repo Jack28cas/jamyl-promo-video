@@ -2,7 +2,13 @@
   "scenes": [
     {
       "id": "s1-demo",
-      "text": "This is a short example scene. The picture follows what the narrator says."
+      "text": "This is a short example scene. You type a name, and press the button.",
+      "captions": ["This is a short example scene.", "You type a name, and press the button."]
+    },
+    {
+      "id": "s2-result",
+      "text": "The app answers right away.",
+      "captions": ["The app answers right away."]
     }
   ]
 }

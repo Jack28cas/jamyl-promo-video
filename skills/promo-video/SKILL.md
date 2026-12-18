@@ -49,7 +49,7 @@ Write one recording script per group of scenes with `tools/rec-lib.mjs`. Each sc
 `npm run music`. One 30 second track is enough: the montage loops it with a crossfade and lowers it under the voice. Optional.
 
 ### 6. Montage
-Edit `src/story.ts` to say, per scene, which parts of which recordings play and how fast, so the picture follows the sentence. Run `npm run prep`, then `npm run timeline` for the total length and `npm run still -- <frames>` to look at the layout (`references/montage.md`).
+Edit `src/story.ts` to say, per scene, which parts of which recordings play and how fast, so the picture follows the sentence. Run `npm run prep`, then `npm run timeline` for the total length and `npm run stills -- <seconds>` to look at the layout (`references/montage.md`). For a camera that moves with the action, a spotlight, a short title between scenes, small captions and sound effects, read `references/motion.md`. Use them sparingly and only when they help.
 
 ### 7. Render and verify
 `npm run render <name>` takes 15 to 25 minutes at 1080p; run it in the background and poll the log (`references/render-and-verify.md`). It writes `out/<name>-web.mp4` with the color range LinkedIn and phones expect. Then `npm run verify`. Look at frames from the start, the middle and the end of the final file.
@@ -60,6 +60,7 @@ Tell the user, briefly: the file path and size, length, what each scene shows, t
 ## Defaults that worked
 - 1920x1080, 30 fps, English, one British or neutral voice, slow deliberate cursor.
 - No subtitles, no intro, no outro card, no prices. Real footage, voice, quiet music, a short fade out. Add these only if the user asks.
+- Never draw boxes, outlines, glow borders or decorative lines on the interface or under titles. They look artificial. Use the camera and the spotlight.
 - Scene length follows the narration. Pauses of 0.3 s before and after the voice. Fast playback (2x to 4x) while waiting, normal speed when something important happens.
 - Mac-style window at 88.5 percent of the frame width over a light silver gradient.
 

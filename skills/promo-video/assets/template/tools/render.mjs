@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 import { ROOT, CONFIG, FFMPEG } from './lib/config.mjs';
 
-const name = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : CONFIG.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const name = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : CONFIG.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const out = path.join(ROOT, 'out');
 fs.mkdirSync(out, { recursive: true });
 const raw = path.join(out, name + '.mp4');
